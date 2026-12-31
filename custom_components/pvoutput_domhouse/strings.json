@@ -1,0 +1,188 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PVOutput.org",
+        "description": "Enter API Key and System ID (PVOutput → Settings). API access must be enabled and the key must not be read-only.",
+        "data": {
+          "api_key": "API Key",
+          "system_id": "System ID"
+        }
+      },
+      "sensori": {
+        "title": "Values to upload",
+        "description": "Pick the sensors to upload; leave empty what you don't want to send. A sensor without a valid value is skipped and the others are sent anyway. Units (kWh, kW, °F…) are converted automatically.",
+        "sections": {
+          "produzione": {
+            "name": "Generation",
+            "data": {
+              "v1_entity": "V1 · Energy generated",
+              "v2_entity": "V2 · Power generated"
+            },
+            "data_description": {
+              "v1_entity": "Wh or kWh, daily (or lifetime with the option below)"
+            }
+          },
+          "consumo": {
+            "name": "Consumption",
+            "data": {
+              "v3_entity": "V3 · Energy consumed",
+              "v4_entity": "V4 · Power consumed"
+            },
+            "data_description": {
+              "v3_entity": "Wh or kWh, daily (or lifetime with the option below)"
+            }
+          },
+          "extra": {
+            "name": "Extra",
+            "data": {
+              "v5_entity": "V5 · Temperature",
+              "v6_entity": "V6 · Voltage"
+            },
+            "data_description": {}
+          },
+          "impostazioni": {
+            "name": "Settings",
+            "data": {
+              "interval": "Upload interval",
+              "cumulative": "Energy sensors are lifetime totals",
+              "fail_threshold": "Failed uploads threshold"
+            },
+            "data_description": {
+              "interval": "Must match the Status Interval set on PVOutput",
+              "cumulative": "Enable if V1/V3 are lifetime counters: PVOutput computes the daily energy (c1=1)",
+              "fail_threshold": "How many failed uploads in a row turn on 'Upload problem'"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API Key or System ID",
+      "cannot_connect": "Cannot reach PVOutput.org",
+      "no_main_value": "At least one sensor among V1, V2, V3, V4 is required",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "This system is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Edit values to upload",
+        "description": "Pick the sensors to upload; leave empty what you don't want to send. A sensor without a valid value is skipped and the others are sent anyway. Units (kWh, kW, °F…) are converted automatically.",
+        "sections": {
+          "produzione": {
+            "name": "Generation",
+            "data": {
+              "v1_entity": "V1 · Energy generated",
+              "v2_entity": "V2 · Power generated"
+            },
+            "data_description": {
+              "v1_entity": "Wh or kWh, daily (or lifetime with the option below)"
+            }
+          },
+          "consumo": {
+            "name": "Consumption",
+            "data": {
+              "v3_entity": "V3 · Energy consumed",
+              "v4_entity": "V4 · Power consumed"
+            },
+            "data_description": {
+              "v3_entity": "Wh or kWh, daily (or lifetime with the option below)"
+            }
+          },
+          "extra": {
+            "name": "Extra",
+            "data": {
+              "v5_entity": "V5 · Temperature",
+              "v6_entity": "V6 · Voltage"
+            },
+            "data_description": {}
+          },
+          "impostazioni": {
+            "name": "Settings",
+            "data": {
+              "interval": "Upload interval",
+              "cumulative": "Energy sensors are lifetime totals",
+              "fail_threshold": "Failed uploads threshold"
+            },
+            "data_description": {
+              "interval": "Must match the Status Interval set on PVOutput",
+              "cumulative": "Enable if V1/V3 are lifetime counters: PVOutput computes the daily energy (c1=1)",
+              "fail_threshold": "How many failed uploads in a row turn on 'Upload problem'"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid API Key or System ID",
+      "cannot_connect": "Cannot reach PVOutput.org",
+      "no_main_value": "At least one sensor among V1, V2, V3, V4 is required",
+      "unknown": "Unexpected error"
+    }
+  },
+  "selector": {
+    "interval": {
+      "options": {
+        "5": "Every 5 minutes",
+        "10": "Every 10 minutes",
+        "15": "Every 15 minutes"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problema_invio": {
+        "name": "Upload problem"
+      }
+    },
+    "sensor": {
+      "ultimo_invio": {
+        "name": "Last upload"
+      },
+      "invii_falliti": {
+        "name": "Consecutive failed uploads"
+      },
+      "esito": {
+        "name": "Upload result",
+        "state": {
+          "in_attesa": "Waiting",
+          "ok": "OK",
+          "errore": "Error",
+          "nessun_dato": "No valid data"
+        }
+      }
+    },
+    "switch": {
+      "invio_automatico": {
+        "name": "Automatic upload"
+      },
+      "invia_v1": {
+        "name": "Upload V1 energy generated"
+      },
+      "invia_v2": {
+        "name": "Upload V2 power generated"
+      },
+      "invia_v3": {
+        "name": "Upload V3 energy consumed"
+      },
+      "invia_v4": {
+        "name": "Upload V4 power consumed"
+      },
+      "invia_v5": {
+        "name": "Upload V5 temperature"
+      },
+      "invia_v6": {
+        "name": "Upload V6 voltage"
+      }
+    },
+    "button": {
+      "invia_ora": {
+        "name": "Upload now"
+      }
+    }
+  }
+}
