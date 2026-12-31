@@ -1,0 +1,188 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "PVOutput.org",
+        "description": "Inserisci API Key e System ID (PVOutput → Settings). L'accesso API deve essere abilitato e la key non deve essere di sola lettura.",
+        "data": {
+          "api_key": "API Key",
+          "system_id": "System ID"
+        }
+      },
+      "sensori": {
+        "title": "Valori da inviare",
+        "description": "Scegli i sensori da inviare: lascia vuoto ciò che non vuoi inviare. Se un sensore non ha un valore valido viene saltato e gli altri partono comunque. Le unità (kWh, kW, °F…) vengono convertite in automatico.",
+        "sections": {
+          "produzione": {
+            "name": "Produzione",
+            "data": {
+              "v1_entity": "V1 · Energia prodotta",
+              "v2_entity": "V2 · Potenza prodotta"
+            },
+            "data_description": {
+              "v1_entity": "Wh o kWh, giornaliero (o totale con l'opzione sotto)"
+            }
+          },
+          "consumo": {
+            "name": "Consumo",
+            "data": {
+              "v3_entity": "V3 · Energia consumata",
+              "v4_entity": "V4 · Potenza consumata"
+            },
+            "data_description": {
+              "v3_entity": "Wh o kWh, giornaliero (o totale con l'opzione sotto)"
+            }
+          },
+          "extra": {
+            "name": "Extra",
+            "data": {
+              "v5_entity": "V5 · Temperatura",
+              "v6_entity": "V6 · Tensione"
+            },
+            "data_description": {}
+          },
+          "impostazioni": {
+            "name": "Impostazioni",
+            "data": {
+              "interval": "Intervallo invio",
+              "cumulative": "Sensori energia totali (non giornalieri)",
+              "fail_threshold": "Soglia invii falliti"
+            },
+            "data_description": {
+              "interval": "Deve corrispondere allo Status Interval impostato su PVOutput",
+              "cumulative": "Attiva se V1/V3 sono contatori lifetime: PVOutput calcola da solo l'energia del giorno (c1=1)",
+              "fail_threshold": "Dopo quanti invii falliti di fila si accende 'Problema invio'"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API Key o System ID non validi",
+      "cannot_connect": "Impossibile contattare PVOutput.org",
+      "no_main_value": "Serve almeno un sensore tra V1, V2, V3, V4",
+      "unknown": "Errore imprevisto"
+    },
+    "abort": {
+      "already_configured": "Questo impianto è già configurato"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Modifica valori da inviare",
+        "description": "Scegli i sensori da inviare: lascia vuoto ciò che non vuoi inviare. Se un sensore non ha un valore valido viene saltato e gli altri partono comunque. Le unità (kWh, kW, °F…) vengono convertite in automatico.",
+        "sections": {
+          "produzione": {
+            "name": "Produzione",
+            "data": {
+              "v1_entity": "V1 · Energia prodotta",
+              "v2_entity": "V2 · Potenza prodotta"
+            },
+            "data_description": {
+              "v1_entity": "Wh o kWh, giornaliero (o totale con l'opzione sotto)"
+            }
+          },
+          "consumo": {
+            "name": "Consumo",
+            "data": {
+              "v3_entity": "V3 · Energia consumata",
+              "v4_entity": "V4 · Potenza consumata"
+            },
+            "data_description": {
+              "v3_entity": "Wh o kWh, giornaliero (o totale con l'opzione sotto)"
+            }
+          },
+          "extra": {
+            "name": "Extra",
+            "data": {
+              "v5_entity": "V5 · Temperatura",
+              "v6_entity": "V6 · Tensione"
+            },
+            "data_description": {}
+          },
+          "impostazioni": {
+            "name": "Impostazioni",
+            "data": {
+              "interval": "Intervallo invio",
+              "cumulative": "Sensori energia totali (non giornalieri)",
+              "fail_threshold": "Soglia invii falliti"
+            },
+            "data_description": {
+              "interval": "Deve corrispondere allo Status Interval impostato su PVOutput",
+              "cumulative": "Attiva se V1/V3 sono contatori lifetime: PVOutput calcola da solo l'energia del giorno (c1=1)",
+              "fail_threshold": "Dopo quanti invii falliti di fila si accende 'Problema invio'"
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "API Key o System ID non validi",
+      "cannot_connect": "Impossibile contattare PVOutput.org",
+      "no_main_value": "Serve almeno un sensore tra V1, V2, V3, V4",
+      "unknown": "Errore imprevisto"
+    }
+  },
+  "selector": {
+    "interval": {
+      "options": {
+        "5": "Ogni 5 minuti",
+        "10": "Ogni 10 minuti",
+        "15": "Ogni 15 minuti"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "problema_invio": {
+        "name": "Problema invio"
+      }
+    },
+    "sensor": {
+      "ultimo_invio": {
+        "name": "Ultimo invio"
+      },
+      "invii_falliti": {
+        "name": "Invii falliti consecutivi"
+      },
+      "esito": {
+        "name": "Esito invio",
+        "state": {
+          "in_attesa": "In attesa",
+          "ok": "OK",
+          "errore": "Errore",
+          "nessun_dato": "Nessun dato valido"
+        }
+      }
+    },
+    "switch": {
+      "invio_automatico": {
+        "name": "Invio automatico"
+      },
+      "invia_v1": {
+        "name": "Invia V1 energia prodotta"
+      },
+      "invia_v2": {
+        "name": "Invia V2 potenza prodotta"
+      },
+      "invia_v3": {
+        "name": "Invia V3 energia consumata"
+      },
+      "invia_v4": {
+        "name": "Invia V4 potenza consumata"
+      },
+      "invia_v5": {
+        "name": "Invia V5 temperatura"
+      },
+      "invia_v6": {
+        "name": "Invia V6 tensione"
+      }
+    },
+    "button": {
+      "invia_ora": {
+        "name": "Invia ora"
+      }
+    }
+  }
+}
