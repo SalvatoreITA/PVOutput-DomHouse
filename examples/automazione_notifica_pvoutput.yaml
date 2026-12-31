@@ -1,0 +1,46 @@
+# PVOutput DomHouse - Notifica problema invio
+# Salvatore Lentini · DomHouse.it
+#
+# Sostituisci:
+#   binary_sensor.pvoutput_casa_problema_invio  -> il tuo binary sensor "Problema invio"
+#   notify.mobile_app_telefono                   -> i tuoi servizi notify
+
+alias: PVOutput - Notifica problema invio
+id: pvoutput_notifica_problema_invio
+mode: queued
+max_exceeded: silent
+triggers:
+  - trigger: state
+    entity_id: binary_sensor.pvoutput_casa_problema_invio
+    from: "off"
+    to: "on"
+    id: problema
+  - trigger: state
+    entity_id: binary_sensor.pvoutput_casa_problema_invio
+    from: "on"
+    to: "off"
+    id: ripristino
+variables:
+  sensore: binary_sensor.pvoutput_casa_problema_invio
+  servizi:
+    - notify.mobile_app_telefono
+  titolo: >-
+    {{ '☀️ PVOutput: invii non riusciti' if trigger.id == 'problema'
+       else '✅ PVOutput: invii ripristinati' }}
+  messaggio: >-
+    {% if trigger.id == 'problema' %}
+    {{ state_attr(sensore, 'invii_falliti') }} invii falliti di fila
+    (dalle {{ as_timestamp(state_attr(sensore, 'primo_fallimento')) | timestamp_custom('%H:%M') }}).
+    Motivo: {{ state_attr(sensore, 'messaggio') or 'sconosciuto' }}
+    {% else %}
+    I dati vengono di nuovo inviati correttamente a PVOutput.
+    {% endif %}
+actions:
+  - repeat:
+      for_each: "{{ servizi }}"
+      sequence:
+        - action: "{{ repeat.item }}"
+          continue_on_error: true
+          data:
+            title: "{{ titolo }}"
+            message: "{{ messaggio }}"
